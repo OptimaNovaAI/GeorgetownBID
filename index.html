@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georgetown BID AI Transformation Strategy</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1B2A4A;
+            --accent: #7C3AED;
+            --accent-light: #A78BFA;
+            --teal: #0EA5E9;
+            --teal-dark: #0369A1;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --surface: #FFFFFF;
+            --surface-alt: #F8FAFC;
+            --surface-dark: #0F172A;
+            --text: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --gradient-hero: linear-gradient(135deg, #0F172A 0%, #1E293B 40%, #1B2A4A 100%);
+            --gradient-accent: linear-gradient(135deg, #7C3AED 0%, #0EA5E9 100%);
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: var(--surface-alt);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 0 2rem;
+        }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 64px;
+        }
+        .nav-brand {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700; font-size: 0.85rem;
+            color: #fff; letter-spacing: 0.15em; text-transform: uppercase;
+        }
+        .nav-brand span { color: var(--accent-light); }
+        .nav-links { display: flex; gap: 0.25rem; }
+        .nav-links a {
+            color: rgba(255,255,255,0.7); text-decoration: none;
+            font-size: 0.8rem; font-weight: 500;
+            padding: 0.5rem 0.9rem; border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+
+        .hero {
+            background: var(--gradient-hero);
+            padding: 8rem 2rem 4rem;
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 70% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 60%),
+                        radial-gradient(ellipse at 30% 80%, rgba(14, 165, 233, 0.1) 0%, transparent 50%);
+        }
+        .hero-inner {
+            max-width: 1200px; margin: 0 auto; position: relative; z-index: 1;
+        }
+        .hero-badge {
+            display: inline-block; padding: 0.4rem 1rem;
+            background: rgba(124, 58, 237, 0.2);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            border-radius: 100px; font-size: 0.75rem; font-weight: 600;
+            color: var(--accent-light); letter-spacing: 0.1em;
+            text-transform: uppercase; margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3.2rem; color: #fff; line-height: 1.15;
+            max-width: 700px; margin-bottom: 1.25rem;
+        }
+        .hero h1 em {
+            font-style: normal;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero-subtitle {
+            font-size: 1.1rem; color: rgba(255,255,255,0.65);
+            max-width: 600px; line-height: 1.7; margin-bottom: 2rem;
+        }
+        .hero-meta {
+            display: flex; gap: 2rem; flex-wrap: wrap;
+            padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .hero-meta-item { text-align: left; }
+        .hero-meta-label {
+            font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.4); font-weight: 600; margin-bottom: 0.25rem;
+        }
+        .hero-meta-value { color: #fff; font-size: 0.95rem; font-weight: 500; }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .section-dark {
+            background: var(--surface-dark);
+            max-width: 100%; padding: 5rem 2rem;
+        }
+        .section-dark .section-inner { max-width: 1200px; margin: 0 auto; }
+        .section-header { margin-bottom: 3rem; }
+        .section-label {
+            font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 0.15em; font-weight: 700;
+            color: var(--accent); margin-bottom: 0.75rem;
+        }
+        .section-dark .section-label { color: var(--accent-light); }
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.2rem; color: var(--primary); line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .section-dark .section-title { color: #fff; }
+        .section-subtitle {
+            font-size: 1rem; color: var(--text-muted);
+            max-width: 600px; line-height: 1.7;
+        }
+        .section-dark .section-subtitle { color: rgba(255,255,255,0.55); }
+
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .stat-card {
+            background: var(--surface); border-radius: 12px;
+            padding: 1.5rem; border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+        .stat-value {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem; color: var(--primary); margin-bottom: 0.25rem;
+        }
+        .stat-label {
+            font-size: 0.8rem; color: var(--text-muted); font-weight: 500;
+        }
+        .stat-card.accent {
+            background: var(--gradient-accent); border: none;
+        }
+        .stat-card.accent .stat-value,
+        .stat-card.accent .stat-label { color: #fff; }
+
+        .opp-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+        }
+        .opp-card {
+            background: var(--surface); border-radius: 16px;
+            padding: 2rem; border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .opp-card:hover {
+            transform: translateY(-2px); box-shadow: var(--shadow-lg);
+        }
+        .opp-number {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 36px; height: 36px; border-radius: 10px;
+            background: var(--gradient-accent); color: #fff;
+            font-weight: 700; font-size: 0.85rem; margin-bottom: 1rem;
+        }
+        .opp-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.3rem; color: var(--primary); margin-bottom: 0.5rem;
+        }
+        .opp-desc {
+            font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+        .opp-items { display: flex; flex-direction: column; gap: 0.6rem; }
+        .opp-item {
+            display: flex; align-items: flex-start; gap: 0.6rem;
+            font-size: 0.85rem; color: var(--text);
+        }
+        .opp-item::before {
+            content: ''; flex-shrink: 0;
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--accent); margin-top: 0.45rem;
+        }
+        .opp-impact {
+            display: inline-block; margin-top: 1rem;
+            padding: 0.3rem 0.75rem; border-radius: 100px;
+            font-size: 0.75rem; font-weight: 600;
+            background: rgba(16, 185, 129, 0.1); color: var(--success);
+        }
+
+        .timeline { display: flex; flex-direction: column; gap: 0; }
+        .timeline-item {
+            display: grid; grid-template-columns: 180px 1fr;
+            border-left: 3px solid var(--border);
+            margin-left: 90px; padding: 0 0 2.5rem 2rem;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute; left: -8px; top: 0;
+            width: 13px; height: 13px; border-radius: 50%;
+            background: var(--accent); border: 3px solid var(--surface-alt);
+        }
+        .timeline-phase {
+            position: absolute; left: -180px; top: -2px;
+            font-weight: 700; font-size: 0.8rem;
+            color: var(--accent); text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .timeline-title {
+            font-weight: 700; font-size: 1.05rem;
+            color: var(--primary); margin-bottom: 0.5rem;
+        }
+        .timeline-content {
+            font-size: 0.88rem; color: var(--text-muted); line-height: 1.7;
+        }
+
+        .comp-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+        }
+        .comp-card {
+            border-radius: 16px; padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.04);
+        }
+        .comp-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.3rem; color: #fff; margin-bottom: 1rem;
+        }
+        .comp-bar-group { margin-bottom: 1rem; }
+        .comp-bar-label {
+            display: flex; justify-content: space-between;
+            font-size: 0.8rem; color: rgba(255,255,255,0.6);
+            margin-bottom: 0.4rem;
+        }
+        .comp-bar {
+            height: 8px; background: rgba(255,255,255,0.1);
+            border-radius: 4px; overflow: hidden;
+        }
+        .comp-bar-fill {
+            height: 100%; border-radius: 4px;
+            background: var(--gradient-accent);
+            transition: width 1s ease;
+        }
+
+        .roi-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+            margin-top: 2rem;
+        }
+        .roi-card {
+            background: var(--surface); border-radius: 16px;
+            padding: 2rem; border: 1px solid var(--border);
+        }
+        .roi-card h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.2rem; color: var(--primary);
+            margin-bottom: 1.25rem; padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border);
+        }
+        .roi-row {
+            display: flex; justify-content: space-between;
+            padding: 0.6rem 0; border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+        }
+        .roi-row:last-child { border-bottom: none; font-weight: 700; }
+        .roi-label { color: var(--text-muted); }
+        .roi-value { color: var(--primary); font-weight: 600; }
+
+        .risk-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem;
+        }
+        .risk-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px; padding: 1.5rem;
+        }
+        .risk-label {
+            font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 0.1em; color: var(--warning);
+            font-weight: 700; margin-bottom: 0.5rem;
+        }
+        .risk-title {
+            font-weight: 700; color: #fff;
+            font-size: 0.95rem; margin-bottom: 0.5rem;
+        }
+        .risk-mitigation {
+            font-size: 0.85rem; color: rgba(255,255,255,0.55);
+            line-height: 1.6;
+        }
+
+        .cta-section {
+            background: var(--gradient-hero);
+            padding: 5rem 2rem; text-align: center;
+            position: relative;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(124, 58, 237, 0.2) 0%, transparent 70%);
+        }
+        .cta-inner {
+            max-width: 600px; margin: 0 auto; position: relative; z-index: 1;
+        }
+        .cta-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem; color: #fff; margin-bottom: 1rem;
+        }
+        .cta-subtitle {
+            color: rgba(255,255,255,0.6); font-size: 1rem;
+            margin-bottom: 2rem; line-height: 1.7;
+        }
+        .cta-button {
+            display: inline-block; padding: 0.9rem 2.5rem;
+            background: var(--gradient-accent); color: #fff;
+            text-decoration: none; border-radius: 8px;
+            font-weight: 700; font-size: 0.9rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+        }
+
+        .footer {
+            background: var(--surface-dark);
+            padding: 3rem 2rem; border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .footer-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .footer-brand {
+            font-weight: 700; font-size: 0.85rem;
+            color: rgba(255,255,255,0.5); letter-spacing: 0.1em;
+        }
+        .footer-contact {
+            text-align: right; font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+        }
+        .footer-contact a {
+            color: var(--accent-light); text-decoration: none;
+        }
+
+        /* Quote callout */
+        .quote-callout {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(14, 165, 233, 0.08) 100%);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            font-size: 1.05rem;
+            color: var(--primary);
+            font-style: italic;
+            line-height: 1.7;
+        }
+        .quote-callout .attribution {
+            font-style: normal;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Journey spectrum */
+        .spectrum {
+            display: flex; align-items: center; gap: 0;
+            margin: 2rem 0; border-radius: 12px; overflow: hidden;
+            height: 48px;
+        }
+        .spectrum-segment {
+            height: 100%; display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem; font-weight: 600; color: #fff;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .opp-grid { grid-template-columns: 1fr; }
+            .comp-grid { grid-template-columns: 1fr; }
+            .roi-grid { grid-template-columns: 1fr; }
+            .risk-grid { grid-template-columns: 1fr; }
+            .timeline-item { grid-template-columns: 1fr; margin-left: 30px; }
+            .timeline-phase { position: static; margin-bottom: 0.25rem; }
+            .nav-links { display: none; }
+        }
+
+        .fade-in {
+            opacity: 0; transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <div class="nav-brand">OPTIMA<span>NOVA</span> AI</div>
+        <div class="nav-links">
+            <a href="#overview">Overview</a>
+            <a href="#where-you-are">Where You Are</a>
+            <a href="#opportunities">AI Opportunities</a>
+            <a href="#landscape">Landscape</a>
+            <a href="#roadmap">Roadmap</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="overview">
+    <div class="hero-inner">
+        <div class="hero-badge">Strategic AI Partnership Proposal</div>
+        <h1>Georgetown BID <em>AI Transformation</em> Strategy</h1>
+        <p class="hero-subtitle">A tailored roadmap to equip Georgetown's team with practical AI capabilities. From governance to daily workflows, built for a small team doing big work in one of DC's most iconic commercial districts.</p>
+        <div class="hero-meta">
+            <div class="hero-meta-item">
+                <div class="hero-meta-label">Prepared For</div>
+                <div class="hero-meta-value">Deborah Kerson Bilek, Chief Executive Officer</div>
+            </div>
+            <div class="hero-meta-item">
+                <div class="hero-meta-label">Prepared By</div>
+                <div class="hero-meta-value">OptimaNova AI</div>
+            </div>
+            <div class="hero-meta-item">
+                <div class="hero-meta-label">Date</div>
+                <div class="hero-meta-value">February 2026</div>
+            </div>
+            <div class="hero-meta-item">
+                <div class="hero-meta-label">AI Committee Lead</div>
+                <div class="hero-meta-value">Lauren Boston, Marketing &amp; Communications Director</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STRATEGIC IMPERATIVE -->
+<section class="section" id="where-you-are">
+    <div class="section-header fade-in">
+        <div class="section-label">Strategic Imperative</div>
+        <h2 class="section-title">Georgetown's Next Chapter Runs on Smarter Operations</h2>
+        <p class="section-subtitle">With 1,000+ members, 450+ businesses, and a 25-year legacy of district excellence, Georgetown BID has the foundation. Now it's time to multiply what your small team can do.</p>
+    </div>
+
+    <div class="stats-grid fade-in">
+        <div class="stat-card">
+            <div class="stat-value">1,000+</div>
+            <div class="stat-label">BID Members</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">450+</div>
+            <div class="stat-label">Stores, Restaurants &amp; Institutions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">100+</div>
+            <div class="stat-label">New Businesses Opened (2023-2025)</div>
+        </div>
+        <div class="stat-card accent">
+            <div class="stat-value">~9</div>
+            <div class="stat-label">Professional Staff Running It All</div>
+        </div>
+    </div>
+
+    <div class="quote-callout fade-in">
+        88% of organizations now use AI in at least one business function. Small business adoption nearly doubled in 18 months, jumping from 26% to over 50%. The question is no longer whether to adopt AI. It's whether you lead or follow.
+        <div class="attribution">Sources: McKinsey State of AI 2025, BizBuySell Insight Report</div>
+    </div>
+
+    <div class="opp-grid fade-in">
+        <div class="opp-card">
+            <div class="opp-number">&#10003;</div>
+            <h3 class="opp-title">Current Strengths</h3>
+            <div class="opp-items">
+                <div class="opp-item">25+ years of district management excellence since 1999</div>
+                <div class="opp-item">Visitor numbers returned to pre-pandemic levels</div>
+                <div class="opp-item">100+ new business openings in just two years</div>
+                <div class="opp-item">Record-breaking French Market and Georgetown GLOW events</div>
+                <div class="opp-item">Recognized as a national prime urban retail corridor by JLL</div>
+                <div class="opp-item">Internal AI committee already formed with Lauren leading</div>
+            </div>
+        </div>
+        <div class="opp-card">
+            <div class="opp-number">!</div>
+            <h3 class="opp-title">Why AI, Why Now</h3>
+            <div class="opp-items">
+                <div class="opp-item">Small professional staff (9) managing a district with 1,000+ members. AI is a force multiplier.</div>
+                <div class="opp-item">Staff already using AI informally (free ChatGPT) without governance or training. Risk of inconsistency and data exposure.</div>
+                <div class="opp-item">Office vacancy challenge demands innovative economic development approaches</div>
+                <div class="opp-item">Other BIDs are exploring AI. Georgetown should lead, not follow.</div>
+                <div class="opp-item">Board will want to see ROI. Starting now means measurable results by Q3.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Journey Spectrum -->
+    <div style="margin-top:3rem;" class="fade-in">
+        <h3 style="font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--primary);margin-bottom:1rem;">Your Team's AI Journey (Based on Our Conversation)</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.6;">Your staff spans the full spectrum. Some use ChatGPT daily for surveys and emails. Others are skeptical. This is completely normal. Every organization we work with starts here. What matters is how you move forward together.</p>
+        <div class="spectrum">
+            <div class="spectrum-segment" style="width:30%;background:#EF4444;">Skeptical</div>
+            <div class="spectrum-segment" style="width:40%;background:#F59E0B;">Curious / Occasional</div>
+            <div class="spectrum-segment" style="width:20%;background:#10B981;">Regular User</div>
+            <div class="spectrum-segment" style="width:10%;background:#7C3AED;">Advanced</div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">Our survey will give you the precise breakdown. This estimate is based on your description.</p>
+    </div>
+</section>
+
+<!-- AI OPPORTUNITIES -->
+<section class="section" id="opportunities">
+    <div class="section-header fade-in">
+        <div class="section-label">AI-Driven Transformation Potential</div>
+        <h2 class="section-title">Five Strategic AI Opportunity Areas</h2>
+        <p class="section-subtitle">Practical applications mapped to Georgetown BID's actual operations. Not theory. Not hype. Tools your team can use starting day one.</p>
+    </div>
+
+    <div class="opp-grid fade-in">
+        <div class="opp-card">
+            <div class="opp-number">1</div>
+            <h3 class="opp-title">Marketing &amp; Communications</h3>
+            <p class="opp-desc">Lauren's department is the natural starting point. AI can transform content creation, campaign management, and audience engagement across Georgetown's digital channels.</p>
+            <div class="opp-items">
+                <div class="opp-item">Social media content generation, scheduling, and performance analysis</div>
+                <div class="opp-item">Email newsletter drafting (Georgetown BIDness) with personalization at scale</div>
+                <div class="opp-item">Event marketing copy for Georgetown GLOW, French Market, and seasonal campaigns</div>
+                <div class="opp-item">Press releases and media pitches produced in minutes, not hours</div>
+            </div>
+            <div class="opp-impact">Expected Impact: 3-5x faster content production, 40-60% time savings</div>
+        </div>
+
+        <div class="opp-card">
+            <div class="opp-number">2</div>
+            <h3 class="opp-title">Economic Development &amp; Member Services</h3>
+            <p class="opp-desc">With 100+ new business openings in two years, the pace of economic development demands smarter tools for tracking, analyzing, and communicating district performance.</p>
+            <div class="opp-items">
+                <div class="opp-item">Retail mix analysis and vacancy tracking with AI-assisted trend identification</div>
+                <div class="opp-item">Automated member communications and onboarding for new businesses</div>
+                <div class="opp-item">Board reports and data visualization generated in a fraction of the time</div>
+                <div class="opp-item">Competitive intelligence on other DC districts and national BID best practices</div>
+            </div>
+            <div class="opp-impact">Expected Impact: 50-70% reduction in report prep time, richer data insights</div>
+        </div>
+
+        <div class="opp-card">
+            <div class="opp-number">3</div>
+            <h3 class="opp-title">Operations &amp; Administration</h3>
+            <p class="opp-desc">A team of 9 professionals managing 1,000+ members means every hour matters. AI handles the repetitive tasks so your team can focus on strategy and relationships.</p>
+            <div class="opp-items">
+                <div class="opp-item">Meeting summaries, action items, and follow-ups generated automatically</div>
+                <div class="opp-item">SOP documentation and process standardization across departments</div>
+                <div class="opp-item">Grant applications and compliance reporting drafted with AI assistance</div>
+                <div class="opp-item">Internal communications and staff coordination streamlined</div>
+            </div>
+            <div class="opp-impact">Expected Impact: Each staff member operates like 2-3 people</div>
+        </div>
+
+        <div class="opp-card">
+            <div class="opp-number">4</div>
+            <h3 class="opp-title">Transportation &amp; Placemaking</h3>
+            <p class="opp-desc">Georgetown's transportation access and placemaking initiatives generate data. AI turns that data into actionable intelligence for better decision-making.</p>
+            <div class="opp-items">
+                <div class="opp-item">Visitor foot traffic analysis and pattern recognition</div>
+                <div class="opp-item">Transportation study data synthesis and recommendation generation</div>
+                <div class="opp-item">Public space utilization tracking and optimization</div>
+                <div class="opp-item">Streatery program performance analysis across 35 participating restaurants</div>
+            </div>
+            <div class="opp-impact">Expected Impact: Data-driven decisions in hours, not weeks</div>
+        </div>
+
+        <div class="opp-card" style="grid-column: 1 / -1;">
+            <div class="opp-number">5</div>
+            <h3 class="opp-title">AI Governance Framework</h3>
+            <p class="opp-desc">Before any tools are deployed, Georgetown BID needs clear rules of the road. You cannot build on broken. We establish the governance foundation first so your team knows how to use AI safely, ethically, and consistently.</p>
+            <div class="opp-items" style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+                <div class="opp-item">Acceptable use policy tailored to BID operations</div>
+                <div class="opp-item">Data privacy and member information protections</div>
+                <div class="opp-item">Tool selection guidance (which AI for which task)</div>
+                <div class="opp-item">Quality control standards for AI-generated content</div>
+                <div class="opp-item">Board-ready AI policy documentation</div>
+                <div class="opp-item">Regular review cadence for policy updates</div>
+            </div>
+            <div class="opp-impact">Expected Impact: Zero governance gaps. Full team alignment. Board confidence.</div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPETITIVE LANDSCAPE -->
+<section class="section-dark" id="landscape">
+    <div class="section-inner">
+        <div class="section-header fade-in">
+            <div class="section-label">Competitive Landscape</div>
+            <h2 class="section-title">Where Georgetown BID Stands Among DC BIDs</h2>
+            <p class="section-subtitle">There are 10 BIDs in DC. Georgetown has the strongest brand. The question is whether your operational infrastructure matches your reputation.</p>
+        </div>
+
+        <div class="comp-grid fade-in">
+            <div class="comp-card">
+                <h3>Georgetown BID vs. AI-Ready BIDs Nationally</h3>
+                <div class="comp-bar-group">
+                    <div class="comp-bar-label">
+                        <span>Formal AI Policy</span>
+                        <span>Georgetown: No | Leading BIDs: Yes</span>
+                    </div>
+                    <div class="comp-bar"><div class="comp-bar-fill" style="width: 15%"></div></div>
+                </div>
+                <div class="comp-bar-group">
+                    <div class="comp-bar-label">
+                        <span>Staff AI Training</span>
+                        <span>Georgetown: None | Leading BIDs: Ongoing</span>
+                    </div>
+                    <div class="comp-bar"><div class="comp-bar-fill" style="width: 10%"></div></div>
+                </div>
+                <div class="comp-bar-group">
+                    <div class="comp-bar-label">
+                        <span>AI-Assisted Marketing</span>
+                        <span>Georgetown: Informal | Leading BIDs: Integrated</span>
+                    </div>
+                    <div class="comp-bar"><div class="comp-bar-fill" style="width: 25%"></div></div>
+                </div>
+                <div class="comp-bar-group">
+                    <div class="comp-bar-label">
+                        <span>Data-Driven Operations</span>
+                        <span>Georgetown: Emerging | Leading BIDs: Advanced</span>
+                    </div>
+                    <div class="comp-bar"><div class="comp-bar-fill" style="width: 30%"></div></div>
+                </div>
+            </div>
+
+            <div class="comp-card">
+                <h3>Georgetown BID Differentiators</h3>
+                <div style="display:flex;flex-direction:column;gap:1rem;">
+                    <div style="color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.6;">
+                        <div style="color:#fff;font-weight:700;margin-bottom:0.25rem;">Legacy &amp; Brand Power</div>
+                        25 years as DC's premier mixed-use neighborhood. National recognition as a prime urban retail corridor. This brand equity compounds with AI.
+                    </div>
+                    <div style="color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.6;">
+                        <div style="color:#fff;font-weight:700;margin-bottom:0.25rem;">Leadership Alignment</div>
+                        CEO Deb Bilek is supportive. Lauren is leading the charge. Having executive sponsorship from day one is the #1 predictor of successful AI adoption.
+                    </div>
+                    <div style="color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.6;">
+                        <div style="color:#fff;font-weight:700;margin-bottom:0.25rem;">Right Size for Speed</div>
+                        9 professional staff means faster adoption, shorter feedback loops, and organization-wide impact in weeks, not months. Small teams win at AI.
+                    </div>
+                    <div style="color:rgba(255,255,255,0.7);font-size:0.9rem;line-height:1.6;">
+                        <div style="color:#fff;font-weight:700;margin-bottom:0.25rem;">First-Mover Among DC BIDs</div>
+                        No DC BID has publicly deployed a comprehensive AI strategy. Georgetown can set the standard for the other nine.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top:3rem;" class="fade-in">
+            <h3 style="font-family:'DM Serif Display',serif;font-size:1.4rem;color:#fff;margin-bottom:1.5rem;">Risk Mitigation</h3>
+            <div class="risk-grid">
+                <div class="risk-card">
+                    <div class="risk-label">Risk</div>
+                    <div class="risk-title">Staff skepticism and resistance to adoption</div>
+                    <div class="risk-mitigation"><strong style="color:var(--success)">Mitigation:</strong> Our process starts with a team-wide survey that brings everyone into the conversation from day one. When staff feel included, not mandated, adoption follows naturally. We demystify myths before introducing tools.</div>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-label">Risk</div>
+                    <div class="risk-title">Informal AI use creating data or brand exposure</div>
+                    <div class="risk-mitigation"><strong style="color:var(--success)">Mitigation:</strong> Staff are already using free ChatGPT without guidelines. The governance framework establishes clear boundaries before we expand usage. This is the most urgent action item.</div>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-label">Risk</div>
+                    <div class="risk-title">Board hesitation on AI investment</div>
+                    <div class="risk-mitigation"><strong style="color:var(--success)">Mitigation:</strong> We produce board-ready reports with quantified ROI at every stage. The impact analysis format (time saved, dollar value, force multiplier) gives boards exactly what they need to say yes.</div>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-label">Risk</div>
+                    <div class="risk-title">Choosing the wrong tools or platform</div>
+                    <div class="risk-mitigation"><strong style="color:var(--success)">Mitigation:</strong> We are platform-agnostic and recommend tools based on your specific workflows. No vendor lock-in. We teach your team how to evaluate and select AI tools independently.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- IMPLEMENTATION ROADMAP -->
+<section class="section" id="roadmap">
+    <div class="section-header fade-in">
+        <div class="section-label">Implementation Roadmap</div>
+        <h2 class="section-title">90-Day AI Adoption Plan</h2>
+        <p class="section-subtitle">A phased approach designed for a small team. No disruption to daily operations. Measurable progress at every milestone.</p>
+    </div>
+
+    <div class="timeline fade-in">
+        <div class="timeline-item">
+            <div class="timeline-phase">Weeks 1-2</div>
+            <div>
+                <div class="timeline-title">Discovery &amp; Assessment</div>
+                <div class="timeline-content">Team-wide AI readiness survey (7-10 questions, not laborious). Staff one-on-ones to understand individual workflows. Tech stack audit. SOP review. Deliverable: Comprehensive AI Readiness Report with recommendations, board-ready.</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-phase">Weeks 3-4</div>
+            <div>
+                <div class="timeline-title">Governance Framework</div>
+                <div class="timeline-content">Draft and implement Georgetown BID AI Acceptable Use Policy. Data privacy guidelines for member information. Tool selection matrix (which AI for which task). Communication strategy: announce the AI journey to the full team and board.</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-phase">Weeks 5-8</div>
+            <div>
+                <div class="timeline-title">Practical Training &amp; Upskilling</div>
+                <div class="timeline-content">Role-specific AI training sessions (not generic). Marketing team: content creation, social media, email workflows. Operations team: meeting summaries, report generation, process automation. Economic development: data analysis, board reporting, member communications. Each session includes hands-on practice with real Georgetown BID work.</div>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-phase">Weeks 9-12</div>
+            <div>
+                <div class="timeline-title">Optimization &amp; Independence</div>
+                <div class="timeline-content">Midpoint survey to measure progress against baseline. Refine workflows based on what's working. Advanced sessions for power users. Board presentation with quantified impact (time saved, dollar value, force multiplier). Transition to ongoing advisory support.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="roi-grid fade-in">
+        <div class="roi-card">
+            <h3>Investment</h3>
+            <div class="roi-row">
+                <span class="roi-label">Discovery &amp; AI Readiness Assessment</span>
+                <span class="roi-value">$5,000</span>
+            </div>
+            <div class="roi-row">
+                <span class="roi-label">Governance Framework Development</span>
+                <span class="roi-value">$3,500</span>
+            </div>
+            <div class="roi-row">
+                <span class="roi-label">Staff Training &amp; Upskilling (4 sessions)</span>
+                <span class="roi-value">$8,000</span>
+            </div>
+            <div class="roi-row">
+                <span class="roi-label">Ongoing Advisory (Months 4-6)</span>
+                <span class="roi-value">$4,500</span>
+            </div>
+            <div class="roi-row">
+                <span class="roi-label">Total Partnership Investment</span>
+                <span class="roi-value">$21,000</span>
+            </div>
+        </div>
+        <div class="roi-card">
+            <h3>Expected Return</h3>
+            <div class="roi-row">
+                <span class="roi-label">Estimated Annual Time Savings</span>
+                <span class="roi-value">1,500-2,500 hours</span>
+            </div>
+            <div class="roi-row">
+                <span class="roi-label">Dollar Value of Time Recovered</span>
+                <span class="roi-value">$90,000-$150,000</span>
+            </div>
+            <div class="roi-row">
+                <span class="roi-label">Effective FTE Equivalent Added</span>
+                <span class="roi-value">2-3 Full-Time Staff</span>
+            </div>
+            <div class="roi-row">
+                <span class="roi-label">Payback Period</span>
+                <span class="roi-value">Under 60 Days</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="quote-callout fade-in" style="margin-top:2rem;">
+        "You operated today like a CEO with a full-time proposal writer, communication manager, and a product strategist on staff. Your actual headcount: zero."
+        <div class="attribution">From OptimaNova's AI Impact Analysis, demonstrating 5-6x productivity multiplier</div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-inner fade-in">
+        <h2 class="cta-title">Georgetown Deserves to Lead, Not Follow.</h2>
+        <p class="cta-subtitle">The best partnerships start with a conversation. We've had that conversation. Now let's build something together that your board, your team, and your 1,000 members will feel the impact of.</p>
+        <a href="mailto:shann@optimanova.ai?subject=Georgetown%20BID%20-%20Next%20Steps" class="cta-button">Let's Get Started</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">OPTIMANOVA AI</div>
+            <div style="color:rgba(255,255,255,0.3);font-size:0.75rem;margin-top:0.25rem;">
+                Human-Centered AI Adoption at Scale
+            </div>
+        </div>
+        <div class="footer-contact">
+            <div style="margin-bottom:0.5rem;">
+                <strong style="color:rgba(255,255,255,0.6)">Shann Johnson</strong><br>
+                VP, Strategic Partnerships<br>
+                <a href="mailto:shann@optimanova.ai">shann@optimanova.ai</a>
+            </div>
+            <div>
+                <strong style="color:rgba(255,255,255,0.6)">Joe Paul</strong><br>
+                Founder &amp; CEO<br>
+                <a href="mailto:joepaul@optimanova.ai">joepaul@optimanova.ai</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+
+</body>
+</html>
